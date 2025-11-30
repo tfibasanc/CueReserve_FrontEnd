@@ -81,11 +81,6 @@ const Login = () => {
               Sign up
             </Link>
           </div>
-          <div className="mt-4 p-4 bg-muted rounded-md text-xs text-muted-foreground">
-            <p className="font-semibold mb-2">Demo Credentials:</p>
-            <p>User: user@example.com / user123</p>
-            <p>Admin: admin@cuereserve.com / admin123</p>
-          </div>
         </CardContent>
       </Card>
     </div>

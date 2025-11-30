@@ -84,10 +84,6 @@ const AdminLogin = () => {
               {isLoading ? 'Signing in...' : 'Sign In as Admin'}
             </Button>
           </form>
-          <div className="p-4 bg-muted/50 rounded-lg border border-border/50">
-            <p className="text-xs font-semibold mb-1 text-foreground">Demo Credentials:</p>
-            <p className="text-xs text-muted-foreground">admin@cuereserve.com / admin123</p>
-          </div>
         </CardContent>
       </Card>
     </div>
