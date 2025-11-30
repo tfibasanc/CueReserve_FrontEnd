@@ -181,7 +181,13 @@ const Home = () => {
       {/* Footer */}
       <footer className="border-t border-border/50 px-4 py-10">
         <div className="container mx-auto text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 CueReserve. All Rights Reserved.</p>
+          <p className="mb-3">&copy; 2025 CueReserve. All Rights Reserved.</p>
+          <button 
+            onClick={() => navigate('/admin/login')}
+            className="text-primary/70 hover:text-primary transition-colors text-xs"
+          >
+            Admin Login
+          </button>
         </div>
       </footer>
     </div>
