@@ -11,8 +11,8 @@ const AdminDashboard = () => {
       <div className="flex-1 overflow-auto">
         <div className="p-8">
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-foreground mb-2">Dashboard</h1>
-            <p className="text-muted-foreground">Welcome to CueReserve Admin Panel</p>
+            <h1 className="text-5xl font-bebas tracking-wider text-foreground mb-2">Dashboard</h1>
+            <p className="text-muted-foreground text-lg">Welcome to CueReserve Admin Panel</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
@@ -43,36 +43,36 @@ const AdminDashboard = () => {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="bg-card border rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-4">Revenue Overview</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-muted-foreground">This Week</span>
-                  <span className="text-2xl font-bold text-primary">₱{dummyStats.weekRevenue.toLocaleString()}</span>
+            <div className="bg-gradient-to-br from-card to-card/80 border border-border/50 rounded-xl p-6 shadow-soft">
+              <h3 className="text-2xl font-bebas tracking-wider mb-6">Revenue Overview</h3>
+              <div className="space-y-5">
+                <div className="flex justify-between items-center p-4 bg-background/50 rounded-lg border border-border/30">
+                  <span className="text-muted-foreground font-medium">This Week</span>
+                  <span className="text-3xl font-bold text-primary">₱{dummyStats.weekRevenue.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-muted-foreground">This Month</span>
-                  <span className="text-2xl font-bold text-primary">₱{dummyStats.monthRevenue.toLocaleString()}</span>
+                <div className="flex justify-between items-center p-4 bg-background/50 rounded-lg border border-border/30">
+                  <span className="text-muted-foreground font-medium">This Month</span>
+                  <span className="text-3xl font-bold text-primary">₱{dummyStats.monthRevenue.toLocaleString()}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-card border rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-4">Quick Stats</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between">
+            <div className="bg-gradient-to-br from-card to-card/80 border border-border/50 rounded-xl p-6 shadow-soft">
+              <h3 className="text-2xl font-bebas tracking-wider mb-6">Quick Stats</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 border-b border-border/30">
                   <span className="text-muted-foreground">Total Tables</span>
-                  <span className="font-semibold">{dummyStats.totalTables}</span>
+                  <span className="font-bold text-lg">{dummyStats.totalTables}</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center p-3 border-b border-border/30">
                   <span className="text-muted-foreground">Available</span>
-                  <span className="font-semibold text-green-500">
+                  <span className="font-bold text-lg text-success">
                     {dummyStats.totalTables - dummyStats.currentOccupancy}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center p-3">
                   <span className="text-muted-foreground">Occupancy Rate</span>
-                  <span className="font-semibold">
+                  <span className="font-bold text-lg">
                     {Math.round((dummyStats.currentOccupancy / dummyStats.totalTables) * 100)}%
                   </span>
                 </div>

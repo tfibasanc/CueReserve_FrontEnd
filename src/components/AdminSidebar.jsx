@@ -33,16 +33,16 @@ const AdminSidebar = () => {
   };
 
   return (
-    <aside className="flex h-screen w-64 flex-col border-r border-border bg-card">
+    <aside className="flex h-screen w-64 flex-col border-r border-border/50 bg-gradient-to-b from-card to-background backdrop-blur-xl">
       {/* Logo */}
-      <div className="flex h-16 items-center border-b border-border px-6">
+      <div className="flex h-20 items-center border-b border-border/50 px-6 bg-card/50">
         <div className="flex items-center">
-          <img src={logo} alt="CueReserve Admin" className="h-6 w-auto" />
+          <img src={logo} alt="CueReserve Admin" className="h-8 w-auto" />
         </div>
       </div>
 
       {/* Menu Items */}
-      <nav className="flex-1 space-y-1 p-4">
+      <nav className="flex-1 space-y-2 p-4">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.path;
@@ -52,10 +52,10 @@ const AdminSidebar = () => {
               key={item.path}
               to={item.path}
               className={cn(
-                'flex items-center space-x-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors',
+                'flex items-center space-x-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200',
                 isActive
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  ? 'bg-primary text-primary-foreground shadow-soft'
+                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
               )}
             >
               <Icon className="h-5 w-5" />
@@ -66,10 +66,10 @@ const AdminSidebar = () => {
       </nav>
 
       {/* Logout */}
-      <div className="border-t border-border p-4">
+      <div className="border-t border-border/50 p-4 bg-card/30">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center space-x-3 rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="flex w-full items-center space-x-3 rounded-xl px-4 py-3.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-destructive/10 hover:text-destructive"
         >
           <LogOut className="h-5 w-5" />
           <span>Logout</span>

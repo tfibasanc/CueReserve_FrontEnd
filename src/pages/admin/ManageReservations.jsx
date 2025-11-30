@@ -39,55 +39,56 @@ const ManageReservations = () => {
       <div className="flex-1 overflow-auto">
         <div className="p-8">
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-foreground mb-2">Manage Reservations</h1>
-            <p className="text-muted-foreground">View and manage all table reservations</p>
+            <h1 className="text-5xl font-bebas tracking-wider text-foreground mb-2">Manage Reservations</h1>
+            <p className="text-muted-foreground text-lg">View and manage all table reservations</p>
           </div>
 
-          <div className="bg-card border rounded-lg overflow-hidden">
+          <div className="bg-gradient-to-br from-card to-card/80 border border-border/50 rounded-xl overflow-hidden shadow-soft">
             <table className="w-full">
-              <thead className="bg-muted">
+              <thead className="bg-muted/50 backdrop-blur-sm">
                 <tr>
-                  <th className="text-left p-4 font-semibold">Reference</th>
-                  <th className="text-left p-4 font-semibold">Customer</th>
-                  <th className="text-left p-4 font-semibold">Table</th>
-                  <th className="text-left p-4 font-semibold">Date & Time</th>
-                  <th className="text-left p-4 font-semibold">Duration</th>
-                  <th className="text-left p-4 font-semibold">Amount</th>
-                  <th className="text-left p-4 font-semibold">Status</th>
-                  <th className="text-left p-4 font-semibold">Actions</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Reference</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Customer</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Table</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Date & Time</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Duration</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Amount</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Status</th>
+                  <th className="text-left p-5 font-semibold text-sm uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {bookings.map((booking) => (
-                  <tr key={booking.id} className="border-t">
-                    <td className="p-4 font-medium">{booking.referenceNumber}</td>
-                    <td className="p-4">
+                  <tr key={booking.id} className="border-t border-border/30 hover:bg-muted/20 transition-colors">
+                    <td className="p-5 font-medium text-foreground">{booking.referenceNumber}</td>
+                    <td className="p-5">
                       <div>
-                        <div className="font-medium">{booking.userName}</div>
+                        <div className="font-medium text-foreground">{booking.userName}</div>
                         <div className="text-sm text-muted-foreground">{booking.userEmail}</div>
                       </div>
                     </td>
-                    <td className="p-4">{booking.tableName}</td>
-                    <td className="p-4">
+                    <td className="p-5 text-muted-foreground">{booking.tableName}</td>
+                    <td className="p-5">
                       <div>
-                        <div>{booking.date}</div>
+                        <div className="text-foreground">{booking.date}</div>
                         <div className="text-sm text-muted-foreground">{booking.startTime}</div>
                       </div>
                     </td>
-                    <td className="p-4">{booking.duration}h</td>
-                    <td className="p-4 font-medium">₱{booking.totalAmount}</td>
-                    <td className="p-4">
+                    <td className="p-5 text-muted-foreground">{booking.duration}h</td>
+                    <td className="p-5 font-semibold text-primary">₱{booking.totalAmount}</td>
+                    <td className="p-5">
                       <Badge className={getStatusColor(booking.status)}>
                         {booking.status}
                       </Badge>
                     </td>
-                    <td className="p-4">
+                    <td className="p-5">
                       {booking.status === 'Pending' && (
                         <div className="flex gap-2">
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => handleApprove(booking.id)}
+                            className="hover:bg-success/10 hover:text-success hover:border-success/50"
                           >
                             <Check className="h-4 w-4" />
                           </Button>
