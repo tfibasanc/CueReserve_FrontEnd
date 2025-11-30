@@ -1,13 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import AdminSidebar from '@/components/AdminSidebar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { dummyBookings } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { bookingService } from '@/services/apiService';
 import { Check, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 const ManageReservations = () => {
-  const [bookings] = useState(dummyBookings);
+  const [bookings, setBookings] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBookings = async () => {
+      try {
+        const data = await bookingService.getAllBookings();
+        setBookings(data);
+      } catch (error) {
+        toast.error('Failed to load bookings');
+        console.error('Error fetching bookings:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchBookings();
+  }, []);
 
   const handleApprove = (bookingId) => {
     toast.success('Reservation approved');

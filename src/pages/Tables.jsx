@@ -1,19 +1,37 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import TableCard from '@/components/TableCard';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import EmptyState from '@/components/EmptyState';
-import { dummyTables } from '@/utils/dummyData';
+import { tableService } from '@/services/apiService';
 import { Table2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { TABLE_TYPES, TABLE_STATUS } from '@/utils/constants';
+import { toast } from 'sonner';
 
 const Tables = () => {
-  const [isLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [tables, setTables] = useState([]);
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
 
-  const filteredTables = dummyTables.filter((table) => {
+  useEffect(() => {
+    const fetchTables = async () => {
+      try {
+        const data = await tableService.getAllTables();
+        setTables(data);
+      } catch (error) {
+        toast.error('Failed to load tables');
+        console.error('Error fetching tables:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTables();
+  }, []);
+
+  const filteredTables = tables.filter((table) => {
     const matchesType = typeFilter === 'all' || table.type === typeFilter;
     const matchesStatus = statusFilter === 'all' || table.status === statusFilter;
     return matchesType && matchesStatus;

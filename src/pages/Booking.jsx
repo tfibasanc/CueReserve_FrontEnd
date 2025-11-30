@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
@@ -7,7 +7,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Calendar } from '@/components/ui/calendar';
 import { Checkbox } from '@/components/ui/checkbox';
-import { dummyTables } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { tableService } from '@/services/apiService';
 import { TIME_SLOTS, DURATION_OPTIONS, ADDONS } from '@/utils/constants';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
@@ -15,12 +16,41 @@ import { toast } from 'sonner';
 const Booking = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const table = dummyTables.find((t) => t.id === Number(id));
+  const [table, setTable] = useState(null);
+  const [isLoadingTable, setIsLoadingTable] = useState(true);
   
   const [date, setDate] = useState(new Date());
   const [timeSlot, setTimeSlot] = useState('');
   const [duration, setDuration] = useState('2');
   const [selectedAddons, setSelectedAddons] = useState([]);
+
+  useEffect(() => {
+    const fetchTable = async () => {
+      try {
+        const data = await tableService.getTableById(id);
+        setTable(data);
+      } catch (error) {
+        toast.error('Failed to load table details');
+        console.error('Error fetching table:', error);
+        navigate('/tables');
+      } finally {
+        setIsLoadingTable(false);
+      }
+    };
+
+    fetchTable();
+  }, [id, navigate]);
+
+  if (isLoadingTable) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <LoadingSpinner />
+        </div>
+      </div>
+    );
+  }
 
   if (!table) {
     return (

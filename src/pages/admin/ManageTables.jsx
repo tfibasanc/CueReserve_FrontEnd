@@ -1,13 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import AdminSidebar from '@/components/AdminSidebar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { dummyTables } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { tableService } from '@/services/apiService';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 const ManageTables = () => {
-  const [tables] = useState(dummyTables);
+  const [tables, setTables] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTables = async () => {
+      try {
+        const data = await tableService.getAllTables();
+        setTables(data);
+      } catch (error) {
+        toast.error('Failed to load tables');
+        console.error('Error fetching tables:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTables();
+  }, []);
 
   const handleEdit = (tableId) => {
     toast.info(`Edit table ${tableId}`);
