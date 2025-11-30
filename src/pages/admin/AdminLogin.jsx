@@ -81,7 +81,7 @@ const AdminLogin = () => {
               variant="premium"
               disabled={isLoading}
             >
-              {isLoading ? 'Signing in...' : 'Sign In as Admin'}
+              {isLoading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
         </CardContent>
