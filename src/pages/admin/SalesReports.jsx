@@ -1,10 +1,41 @@
+import { useState, useEffect } from 'react';
 import AdminSidebar from '@/components/AdminSidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { dummyStats, dummyBookings } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { statsService, bookingService } from '@/services/apiService';
 import { TrendingUp, DollarSign, Calendar, Users } from 'lucide-react';
+import { toast } from 'sonner';
 
 const SalesReports = () => {
-  const completedBookings = dummyBookings.filter((b) => b.status === 'Completed');
+  const [stats, setStats] = useState({
+    todayRevenue: 0,
+    weekRevenue: 0,
+    monthRevenue: 0,
+  });
+  const [bookings, setBookings] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [statsData, bookingsData] = await Promise.all([
+          statsService.getDashboardStats(),
+          bookingService.getAllBookings(),
+        ]);
+        setStats(statsData);
+        setBookings(bookingsData);
+      } catch (error) {
+        toast.error('Failed to load sales data');
+        console.error('Error fetching sales data:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const completedBookings = bookings.filter((b) => b.status === 'Completed');
   const totalRevenue = completedBookings.reduce((sum, b) => sum + b.totalAmount, 0);
 
   return (
@@ -40,7 +71,7 @@ const SalesReports = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold">₱{dummyStats.monthRevenue.toLocaleString()}</div>
+                <div className="text-3xl font-bold">₱{stats.monthRevenue.toLocaleString()}</div>
                 <p className="text-xs text-muted-foreground mt-1">This month</p>
               </CardContent>
             </Card>
@@ -83,15 +114,15 @@ const SalesReports = () => {
                 <div className="space-y-4">
                   <div className="flex justify-between items-center p-4 bg-background/50 rounded-lg border border-border/30">
                     <span className="font-medium">Today</span>
-                    <span className="text-2xl font-bold text-primary">₱{dummyStats.todayRevenue.toLocaleString()}</span>
+                    <span className="text-2xl font-bold text-primary">₱{stats.todayRevenue.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center p-4 bg-background/50 rounded-lg border border-border/30">
                     <span className="font-medium">This Week</span>
-                    <span className="text-2xl font-bold text-primary">₱{dummyStats.weekRevenue.toLocaleString()}</span>
+                    <span className="text-2xl font-bold text-primary">₱{stats.weekRevenue.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center p-4 bg-background/50 rounded-lg border border-border/30">
                     <span className="font-medium">This Month</span>
-                    <span className="text-2xl font-bold text-primary">₱{dummyStats.monthRevenue.toLocaleString()}</span>
+                    <span className="text-2xl font-bold text-primary">₱{stats.monthRevenue.toLocaleString()}</span>
                   </div>
                 </div>
               </CardContent>

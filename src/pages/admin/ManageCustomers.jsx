@@ -1,11 +1,30 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import AdminSidebar from '@/components/AdminSidebar';
 import { Button } from '@/components/ui/button';
-import { dummyUsers } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { userService } from '@/services/apiService';
 import { Mail, Phone, Eye } from 'lucide-react';
+import { toast } from 'sonner';
 
 const ManageCustomers = () => {
-  const [customers] = useState(dummyUsers);
+  const [customers, setCustomers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCustomers = async () => {
+      try {
+        const data = await userService.getAllUsers();
+        setCustomers(data);
+      } catch (error) {
+        toast.error('Failed to load customers');
+        console.error('Error fetching customers:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchCustomers();
+  }, []);
 
   return (
     <div className="flex h-screen bg-background">

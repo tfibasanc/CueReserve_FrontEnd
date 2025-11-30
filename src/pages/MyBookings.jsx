@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { dummyBookings } from '@/utils/dummyData';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { bookingService } from '@/services/apiService';
 import { useAuth } from '@/context/AuthContext';
 import { Calendar, Clock, DollarSign } from 'lucide-react';
 import EmptyState from '@/components/EmptyState';
@@ -11,7 +12,26 @@ import { toast } from 'sonner';
 
 const MyBookings = () => {
   const { user } = useAuth();
-  const [bookings] = useState(dummyBookings.filter((b) => b.userId === user?.id));
+  const [bookings, setBookings] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBookings = async () => {
+      if (!user?.id) return;
+      
+      try {
+        const data = await bookingService.getUserBookings(user.id);
+        setBookings(data);
+      } catch (error) {
+        toast.error('Failed to load bookings');
+        console.error('Error fetching bookings:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchBookings();
+  }, [user?.id]);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -28,9 +48,29 @@ const MyBookings = () => {
     }
   };
 
-  const handleCancelBooking = (bookingId) => {
-    toast.success('Booking cancelled successfully');
+  const handleCancelBooking = async (bookingId) => {
+    try {
+      await bookingService.cancelBooking(bookingId);
+      setBookings(bookings.map((booking) => 
+        booking.id === bookingId ? { ...booking, status: 'Cancelled' } : booking
+      ));
+      toast.success('Booking cancelled successfully');
+    } catch (error) {
+      toast.error('Failed to cancel booking');
+      console.error('Error cancelling booking:', error);
+    }
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <LoadingSpinner />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
