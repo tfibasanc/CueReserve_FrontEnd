@@ -49,6 +49,8 @@ export const AuthProvider = ({ children }) => {
     setUser(mockUser);
     localStorage.setItem('user', JSON.stringify(mockUser));
     localStorage.setItem('token', 'dummy-jwt-token');
+
+    return mockUser;
   };
 
   const register = async (name, email, password) => {

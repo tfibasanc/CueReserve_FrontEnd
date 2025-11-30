@@ -20,9 +20,14 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      await login(email, password);
+      const loggedInUser = await login(email, password);
       toast.success('Login successful!');
-      navigate('/tables');
+
+      if (loggedInUser?.role === 'admin' || loggedInUser?.role === 'staff') {
+        navigate('/admin');
+      } else {
+        navigate('/tables');
+      }
     } catch (error) {
       toast.error(error.message || 'Invalid credentials');
     } finally {
